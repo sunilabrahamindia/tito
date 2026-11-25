@@ -293,3 +293,16 @@ The repeated CMOS warning/settings-reset reports also remain unresolved. No veri
 6. Verify any BIOS update only through HP support for the exact product number `50M62PA#ACJ`. Do not install firmware intended for a different HP model.
 
 **Conclusion:** The root cause of the freezes remains unconfirmed. The most actionable hardware lead is the previously identified loose NVMe connection, while the earlier read-only filesystem messages warrant an offline filesystem check. Today's SMART results are reassuring about the SSD media, but they do not eliminate an intermittent connection or platform fault.
+
+
+### Checklist for the repair person
+
+Please inspect and test the following, in this order:
+
+1. **NVMe SSD connection:** Remove and reseat the Samsung NVMe SSD. Check that it is properly fitted and secured with its retaining screw. Inspect the M.2 slot and SSD contacts for damage or looseness. A previous inspection identified a loose SSD connection.
+2. **SSD and M.2 slot stability:** Check whether the SSD is consistently detected across repeated boots and during sustained read/write activity. If available, test with a known-good NVMe SSD before recommending replacement.
+3. **RAM:** Run an extended memory test, preferably the HP UEFI memory test. The earlier HP Memory Quick Test passed, but an extended test has not yet been completed.
+4. **CMOS/RTC battery:** Check the CMOS/RTC battery and investigate why BIOS settings have repeatedly reset or shown a CMOS invalid warning.
+5. **Battery and power:** Check battery health, charging behaviour and power stability, considering the reported overnight battery drop while the laptop lid was closed.
+
+**Important:** The SSD's SMART health check passed, so do not recommend replacing it solely because the laptop freezes. First inspect the physical connection and test the slot/drive stability. Do not format the SSD or reinstall Ubuntu as part of the initial inspection. Back up important files before hardware or filesystem work.
