@@ -362,3 +362,88 @@ After reboot, the laptop displayed the Ubuntu Pro welcome screen, indicating tha
 7. Continue investigating the CMOS/RTC warning and overnight battery drain separately from the software upgrade.
 
 **Status at the end of the session:** Ubuntu 26.04 LTS upgrade completed; the laptop reached the post-upgrade Ubuntu Pro welcome screen. Whether the original crash/shutdown problem is resolved remains **untested and unknown**.
+
+### Firmware metadata refresh and Secure Boot update
+
+After the Ubuntu 26.04 LTS upgrade, the LVFS firmware metadata was refreshed with:
+
+```bash
+sudo fwupdmgr refresh --force
+sudo fwupdmgr get-updates
+```
+
+The metadata refresh completed successfully and reported that eight devices were updatable in the metadata and that one update had been published for a supported device. The subsequent update check identified the following:
+
+| Device | Result |
+|---|---|
+| System Firmware (HP BIOS/UEFI) | No available firmware update |
+| Samsung NVMe SSD (`MZVL4512HBLU-00BH1`) | No available firmware update |
+| UEFI dbx | Update available and subsequently installed |
+| Windows Production PCA, KEK CA, SBAT, UEFI CA, Secure Boot DB and Secure Boot KEK | No available updates |
+
+The UEFI dbx update completed successfully, from version `20230501` to `20260402`. This is the Secure Boot revocation database, not the HP BIOS. It does not establish a fix for the laptop's freezes or unexpected shutdowns.
+
+At the optional firmware-report prompt, the user declined to upload the report and chose the default `N` when asked whether to disable future report prompts. This preference does not affect firmware installation.
+
+**Result:** The BIOS remained at F.34, and the Samsung SSD firmware remained at HPS3NHAV. LVFS did not offer a BIOS or SSD firmware update for the detected devices at this check.
+
+### Ubuntu package updates after the release upgrade
+
+The package lists were refreshed successfully:
+
+```bash
+sudo apt update
+```
+
+The configured repositories reported the `resolute`, `resolute-updates`, `resolute-security` and `resolute-backports` suites. The first refresh reported one package available for upgrade: `libxrender1`.
+
+The available version was:
+
+- Installed: `1:0.9.12-1build1`
+- Available: `1:0.9.12-1ubuntu0.26.04.1`
+
+The user ran:
+
+```bash
+sudo apt upgrade
+```
+
+The upgrade completed successfully. `libxrender1` was updated to `1:0.9.12-1ubuntu0.26.04.1`. The transaction upgraded one package, installed none and removed none. Apt described it as one standard LTS security update.
+
+The apt output also listed additional security updates available through Ubuntu Pro's optional `esm-apps` service. This was informational; it did not indicate that the package upgrade had failed. No evidence was established that the `libxrender1` update would resolve the laptop's hardware-related symptoms.
+
+### Storage capacity and RAM discussion
+
+The user reported approximately 290 GB free on the 512 GB SSD (about 222 GB used). This is ample free space; no storage cleanup was needed for the current troubleshooting. The amount of data stored on the SSD does not directly consume RAM or cause background processes to run. Low free disk space can cause separate system problems, but the reported free capacity does not suggest that condition.
+
+The distinction between SSD storage, RAM, swap and background-process usage was discussed. The following checks were suggested but had **not yet been run** at the end of this session:
+
+```bash
+free -h
+systemd-cgtop
+```
+
+No new RAM diagnostic or background-process measurement was completed after the Ubuntu release upgrade.
+
+### BIOS update investigation - status
+
+The user shared a proposed Gemini procedure for downloading an HP Windows BIOS SoftPaq from Ubuntu, extracting it and applying it through HP UEFI Firmware Management using a USB drive or EFI partition.
+
+The general concept of applying an HP BIOS update through a supported UEFI firmware interface may be valid, but the exact package, required extracted files, folder structure and availability of the relevant menu on this laptop have **not** been verified. No BIOS package was downloaded, no firmware files were copied to USB or `/boot/efi`, and no BIOS flash was attempted.
+
+The exact product number remains `50M62PA#ACJ` (HP 15s-eq2143AU; DMI family HP Laptop 15s-eq2xxx). Any BIOS package and installation method must be confirmed for this exact product. Do not use a package for another HP family, and do not assume that the absence of an LVFS update means that an HP SoftPaq is necessarily available or compatible.
+
+### Status after these additional steps
+
+- Ubuntu 26.04 LTS release upgrade: completed; stability remains untested.
+- LVFS metadata: refreshed successfully.
+- UEFI dbx: updated successfully to `20260402`.
+- HP System Firmware/BIOS: no LVFS update available; BIOS remains F.34.
+- Samsung NVMe firmware: no LVFS update available; firmware remains HPS3NHAV.
+- Ubuntu package update: `libxrender1` updated successfully.
+- SSD free space: approximately 290 GB; no cleanup required.
+- RAM/background-process check after the release upgrade: not yet performed.
+- Root cause of the freezes, unexpected shutdowns, boot-drive detection failures and CMOS warnings: still unknown.
+
+The successful firmware metadata refresh, dbx update and package update are maintenance results, not evidence that the original fault has been fixed. Continue with post-upgrade stability observation and the previously listed hardware investigations, especially the known loose NVMe connection, filesystem history, RAM, CMOS/RTC battery and power behaviour.
+
