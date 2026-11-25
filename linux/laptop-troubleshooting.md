@@ -108,3 +108,188 @@ The logs examined at that stage did not establish corresponding NVMe I/O errors,
 There is evidence of a physical NVMe connection issue identified during inspection, as well as a separate, unresolved investigation into Ubuntu kernel and Realtek Wi-Fi driver messages.
 
 It would be premature to attribute every freeze, restart or kernel panic to either one of these findings. Further observations and logs are needed to establish whether the problems share a cause or are separate issues.
+
+
+## 25 November 2026
+
+This entry records the further investigation carried out on 25 November 2026. The laptop continued to freeze during ordinary work. The aim was to inspect storage health, boot logs, kernel messages, memory use, firmware status and possible hardware/driver errors. The investigation did not identify one confirmed cause.
+
+### Symptoms reported today
+
+- The laptop continued to hang intermittently, even with fewer open windows and fewer Firefox tabs.
+- Visual Studio Code was closed during one period of testing, but the system still froze.
+- The freezes were not limited to a situation with many applications open. This does not establish that Firefox or any particular application is responsible.
+- The earlier reports of unexpected restarts, boot-drive detection failures, CMOS settings returning to defaults and the kernel panic remain part of the overall history.
+
+### System and firmware identification
+
+The following details were checked directly with `dmidecode`:
+
+| Item | Result |
+|---|---|
+| System product name | HP Laptop 15s-eq2xxx |
+| System SKU | `50M62PA#ACJ` |
+| BIOS version | F.34 |
+| Operating system | Ubuntu 24.04 |
+| Kernel in use during the storage check | `7.0.0-43-generic` |
+
+The commercial model has been reported as HP 15s-eq2143AU, while the system's DMI product name is the broader HP 15s-eq2xxx family identifier.
+
+### Kernel versions and updates
+
+Ubuntu updates installed during the earlier work included the HWE kernel transition from `6.17.0-35-generic` to `7.0.0-43-generic`, as well as a `linux-firmware` package update.
+
+The laptop had shown problems on both kernel versions. A boot/read-only-filesystem problem was also seen when testing the older kernel. Therefore, the evidence does not point conclusively to the newer kernel as the sole cause.
+
+The user reported that the laptop felt slower after the kernel/firmware upgrade. This is an observation, not proof that the update caused the freezes.
+
+### NVMe SSD health check
+
+The SSD was identified as a Samsung 512 GB NVMe drive, model `SAMSUNG MZVL4512HBLU-00BH1`, with firmware `HPS3NHAV`.
+
+The command used was:
+
+```bash
+sudo smartctl -a /dev/nvme0
+```
+
+The reported results included:
+
+| SMART item | Result |
+|---|---:|
+| Overall health | PASSED |
+| Critical Warning | 0 |
+| Temperature | 41°C |
+| Available Spare | 100% |
+| Percentage Used | 5% |
+| Media and Data Integrity Errors | 0 |
+| Error Information Log Entries | 0 |
+| Error log | No errors logged |
+| Extended self-test | Completed without error |
+
+The report also showed 2,569 power-on hours and 600 unsafe shutdowns. The unsafe-shutdown count is cumulative; it is not, by itself, proof of SSD failure. Repeated forced power-offs may contribute to that count.
+
+**Interpretation:** The SMART report is reassuring about the SSD media and its recorded error history. It does not rule out an intermittent NVMe connection, slot, controller, power or PCIe communication problem. This limitation matters because a diagnostic centre had previously identified a loose NVMe/SSD connection.
+
+### NVMe and filesystem messages in the current boot
+
+The current boot was examined using a kernel-log filter for NVMe, I/O, read-only and filesystem messages.
+
+The output showed that the NVMe device was detected and its partitions were listed. The root EXT4 filesystem was mounted read/write. No explicit NVMe timeout, reset, storage I/O error or EXT4 filesystem error was found in the output examined for the current boot.
+
+The log also contained:
+
+```text
+nvme nvme0: using unchecked data buffer
+nvme0: Ignoring bogus Namespace Identifiers
+```
+
+These lines were observed, but no evidence was found in this investigation that they represented the cause of the freezes. They should not be treated as proof of SSD failure.
+
+### Earlier read-only filesystem messages
+
+A photograph of an earlier boot showed repeated journald write failures, including messages of this form:
+
+```text
+systemd-journald: Failed to write entry to .../system.journal
+Read-only file system (errno 30)
+```
+
+This is significant because it shows that the system was unable to write to its journal at that time. Possible explanations include filesystem errors or an underlying storage I/O problem, among other causes. The current boot mounted the root filesystem read/write, so the earlier messages do not establish that the filesystem is permanently read-only or that corruption has been confirmed.
+
+An offline filesystem check has not yet been recorded as completed.
+
+### Memory use
+
+The system reported approximately 7.1 GiB of RAM. During the checks, the amount of memory available was reported between approximately 1.8 GiB and 1.9 GiB in one reading; another reading showed around 1.8 GiB available, with some swap in use.
+
+A process memory listing showed substantial Firefox-related memory use. Several Firefox content processes were large. The Firefox Task Manager also showed high memory use by web applications/tabs, including Telegram Web, ChatGPT and Gmail.
+
+This confirms that the browser workload was memory-intensive at the time of inspection. It does not prove that memory pressure caused a complete system freeze. No controlled test established a direct link between Firefox memory use and the hangs, and no Firefox configuration change was established as a fix.
+
+The `memtester` command was attempted but the utility was not installed. Therefore, no memtester RAM test was completed today. The earlier HP Memory Quick Test had passed, but that does not replace a longer memory test.
+
+### ACPI and firmware-related messages
+
+The previous boot's logs contained the following ACPI errors:
+
+```text
+ACPI BIOS Error (bug): AE_AML_BUFFER_LIMIT, Index (0x000000032) is beyond end of object (length 0x32)
+ACPI Error: Aborting method _SB.WMID.WQBZ due to previous error
+ACPI Error: Aborting method _SB.WMID.WQBE due to previous error
+```
+
+These are genuine ACPI/firmware-related errors in the logs. Their relationship to the freezes has not been established.
+
+The current boot's messages also included:
+
+```text
+ACPI: thermal: [Firmware Bug]: Invalid critical threshold (-274000)
+```
+
+The thermal zone was reported as `[THRM] (12 C)`. This suggests a firmware-reported thermal threshold/value anomaly, but the logs reviewed did not establish an actual overheating event.
+
+### AMD graphics and other hardware-related log checks
+
+The current boot's filtered logs showed that the AMD graphics driver (`amdgpu`) initialised. The inspection did not find a reported GPU reset, machine-check exception, explicit hardware error, NVMe timeout/reset, storage I/O error or EXT4 error in the selected output.
+
+Other messages included:
+
+```text
+psp gfx command LOAD_TA(0x1) failed and response status is (0x7)
+Runtime PM not available
+```
+
+These were recorded, but their significance to the system freezes was not established. The successful graphics initialisation does not rule out an intermittent graphics or platform issue.
+
+### Realtek Wi-Fi
+
+The previously recorded Realtek RTL8821CE driver/firmware messages remain relevant:
+
+```text
+rtw88_8821ce: firmware failed to leave lps state
+unhandled firmware c2h interrupt
+```
+
+No test today established that these messages caused the full-system hangs. The Wi-Fi driver remains an item to investigate, not a confirmed root cause.
+
+### Firmware update availability
+
+The command `fwupdmgr get-updates` was run.
+
+It reported no available firmware update for the Samsung NVMe device or the system firmware. It listed an available UEFI dbx update, from version `20230501` to `20260402`. This is a UEFI Secure Boot revocation database update, not a BIOS update and not a demonstrated fix for the freezes.
+
+The installed BIOS remained F.34. No compatible newer BIOS update for the exact product SKU `50M62PA#ACJ` was verified during this investigation. A BIOS package previously mentioned during the discussion was found to apply to a different HP product family (15z-ef2xxx), not this 15s-eq2xxx laptop. It must not be used for this machine.
+
+### Battery and CMOS observations
+
+The earlier report that the battery level fell from approximately 90% to approximately 11% while the laptop lid was closed overnight was discussed. This could relate to suspend power consumption or battery/power reporting, but it was not tested or diagnosed today.
+
+The repeated CMOS warning/settings-reset reports also remain unresolved. No verified BIOS update or completed CMOS hardware repair was recorded today.
+
+### Assessment at the end of 25 November
+
+| Area | Evidence from today's investigation | Status |
+|---|---|---|
+| SSD media health | SMART passed; no media/data integrity errors or logged NVMe errors | Reassuring, but does not exclude a connection or controller issue |
+| NVMe physical connection | A diagnostic centre had previously identified a loose connection | Important hardware finding; current physical condition not verified |
+| Filesystem | Earlier boot showed journald write failures and read-only filesystem messages; current boot mounted root read/write | Needs an offline filesystem check; cause not established |
+| RAM | Earlier HP Memory Quick Test passed; `memtester` was not installed today | No extended memory test completed today |
+| Memory pressure | Firefox processes and web tabs used substantial RAM | Observed; not proven to cause system hangs |
+| Kernel | Problems reported on both 6.17.0-35 and 7.0.0-43 | No single kernel version identified as the cause |
+| ACPI/BIOS | ACPI AML errors and an invalid thermal threshold message were logged | Firmware anomalies observed; causal link unconfirmed |
+| AMD graphics | Driver initialised; no GPU reset found in the selected log output | No confirmed graphics fault |
+| Realtek Wi-Fi | Driver/firmware errors previously recorded | Causal link to freezes unconfirmed |
+| BIOS update | F.34; no system firmware update offered by `fwupdmgr` | Compatible newer BIOS not verified |
+| Battery/CMOS | Overnight battery drop and CMOS reset warnings reported | Not diagnosed |
+
+### Next steps
+
+1. Back up important files before further hardware or filesystem work.
+2. Have the NVMe SSD connection and retaining screw/slot inspected and the SSD properly reseated. This is justified by the earlier physical finding of a loose connection; it is not a claim that the connection has been proven to cause every freeze.
+3. Run an offline filesystem check on the Ubuntu root partition while it is unmounted, after backup. The root partition was identified in the boot output as `/dev/nvme0n1p2`; verify the partition before running any repair.
+4. Run an extended memory test, preferably the HP UEFI memory test, because a memtester test was not completed today.
+5. Continue recording the exact time of any freeze and inspect the previous boot's kernel logs after the next forced restart, looking specifically for NVMe resets/timeouts, I/O errors, GPU hangs, machine-check errors and memory faults.
+6. Verify any BIOS update only through HP support for the exact product number `50M62PA#ACJ`. Do not install firmware intended for a different HP model.
+
+**Conclusion:** The root cause of the freezes remains unconfirmed. The most actionable hardware lead is the previously identified loose NVMe connection, while the earlier read-only filesystem messages warrant an offline filesystem check. Today's SMART results are reassuring about the SSD media, but they do not eliminate an intermittent connection or platform fault.
