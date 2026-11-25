@@ -306,3 +306,59 @@ Please inspect and test the following, in this order:
 5. **Battery and power:** Check battery health, charging behaviour and power stability, considering the reported overnight battery drop while the laptop lid was closed.
 
 **Important:** The SSD's SMART health check passed, so do not recommend replacing it solely because the laptop freezes. First inspect the physical connection and test the slot/drive stability. Do not format the SSD or reinstall Ubuntu as part of the initial inspection. Back up important files before hardware or filesystem work.
+
+
+### Ubuntu 26.04 LTS upgrade and first boot
+
+A full Ubuntu release upgrade was carried out on 25 November 2026 as part of the attempt to eliminate possible software, kernel, driver and power-management causes of the laptop's freezes and unexpected shutdowns. The upgrade was an intervention in the troubleshooting process; it was not itself the original objective and does not establish that the hardware problem has been fixed.
+
+#### Upgrade details
+
+- Starting release: Ubuntu 24.04 LTS (Noble).
+- Target release offered and installed: Ubuntu 26.04 LTS (Resolute Raccoon).
+- The release upgrade was started from the terminal with `sudo do-release-upgrade`.
+- The upgrader warned that the installed Node.js package was an unofficial package from the `nodistro` source. The user chose to continue.
+- The package plan reported 36 packages to be removed, 282 new packages to be installed and 1,780 packages to be upgraded.
+- The estimated download was approximately 2,833 MB.
+- Package downloads used the Indian Ubuntu archive, `http://in.archive.ubuntu.com/ubuntu`. The download was slow at times despite a Fast.com result of approximately 36-38 Mbps on the Jio connection. The download nevertheless completed.
+- During the upgrade, Snap packages were refreshed, including `core20`, `core24`, `chromium`, `brave` and `snapd`.
+
+#### Configuration prompts handled
+
+- For the libc/system library prompt asking whether services should be restarted automatically during package upgrades, **Yes** was selected.
+- For the Docker prompt asking whether to restart the Docker daemon, **Yes** was selected. This can stop running containers; containers only return automatically if their restart policies or service configuration provide for it.
+- The upgrader detected a locally modified `/etc/gdm3/custom.conf`. The difference showed that the existing file enabled automatic login for user `i12`, while the package maintainer's version removed those active settings and supplied commented examples. The user reported that they already have to enter a password during login (and encounter a second password prompt). The package maintainer's version (**Y**) was selected. This changes the GDM configuration; it is not a demonstrated fix for system freezes or shutdowns.
+
+#### Completion and restart
+
+The release upgrader reported:
+
+```text
+System upgrade is complete.
+Restart required
+```
+
+The user first typed `y` after the upgrader had returned to the shell; the shell responded `y: command not found`. This did not damage the completed upgrade. A manual restart using `sudo reboot` was then advised.
+
+After reboot, the laptop displayed the Ubuntu Pro welcome screen, indicating that the upgraded desktop had started. The screen offered enabling Ubuntu Pro or skipping it. Ubuntu Pro is optional; no evidence in this session confirms that it was enabled. The user was advised that the free personal subscription can provide extended security maintenance and other security features, but it is not a crash-repair service.
+
+#### What this upgrade establishes - and what it does not
+
+- The release upgrade completed and the laptop reached the Ubuntu 26.04 desktop welcome/setup screen after reboot.
+- This is evidence that the system successfully booted into the upgraded environment at least once.
+- It does **not** establish that intermittent freezes, unexpected shutdowns, kernel panics, CMOS warnings or storage detection failures have been fixed.
+- It does **not** repair a loose NVMe connection, defective RAM, a failing power component, a CMOS/RTC battery issue or other physical fault.
+- No post-upgrade stability test or post-upgrade crash-log analysis had yet been completed when this entry was written.
+- The earlier finding of a loose NVMe connection, previous read-only filesystem messages, ACPI errors and CMOS warnings remain relevant and must not be dismissed because the operating system upgrade succeeded.
+
+#### Next troubleshooting work after initial setup
+
+1. Finish the Ubuntu first-run welcome/setup screens and confirm the release and running kernel with `cat /etc/os-release` and `uname -r`.
+2. Confirm that Wi-Fi, graphics, audio, suspend/resume and normal shutdown work in the upgraded installation.
+3. Check package-manager health and whether the release upgrade left any packages unconfigured before installing unrelated software.
+4. Continue monitoring for freezes and unexpected shutdowns. If a freeze requires a forced power-off, inspect the previous boot's kernel logs after restarting.
+5. Arrange physical inspection of the NVMe SSD seating/retaining screw and M.2 slot, as already noted in the repair-person checklist.
+6. Complete an offline filesystem check and extended RAM test after appropriate backup and preparation.
+7. Continue investigating the CMOS/RTC warning and overnight battery drain separately from the software upgrade.
+
+**Status at the end of the session:** Ubuntu 26.04 LTS upgrade completed; the laptop reached the post-upgrade Ubuntu Pro welcome screen. Whether the original crash/shutdown problem is resolved remains **untested and unknown**.
