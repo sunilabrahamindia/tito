@@ -449,7 +449,7 @@ The successful firmware metadata refresh, dbx update and package update are main
 
 
 
-## 29 November 2026 - Technician inspection and reported improvement
+## 29 November 2026 —Technician inspection and reported improvement
 
 The laptop was taken to a technician on 29 November 2026 for a physical inspection.
 
