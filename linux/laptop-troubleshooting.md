@@ -483,3 +483,102 @@ At the time of this entry, it had not yet been confirmed whether complete system
 Continue using the laptop normally and record any recurrence of a freeze, unexpected restart, boot-drive detection error or CMOS warning. Avoid making unnecessary kernel, BIOS or firmware changes while assessing the effect of the physical inspection. The previous BIOS, SSD, filesystem, RAM and power/CMOS findings remain part of the diagnostic history.
 
 **Assessment:** The reduction in restarts after the technician's physical inspection is a meaningful positive development. It increases the importance of the hardware/connection line of investigation, particularly the NVMe/SSD connection previously identified as loose. It is not yet evidence that all symptoms have been fixed.
+
+## 1 December 2026 — RAM pressure during multitasking
+
+The laptop showed an Ubuntu "Application Stopped" / low-memory warning while several application windows were open. Ubuntu indicated that an application using a large amount of memory had been stopped.
+
+The investigation on 1 December focused on the available RAM, swap usage and the processes consuming memory. The laptop has 8 GB of physical RAM, of which approximately 6.6 GiB was reported as usable by Ubuntu.
+
+### Memory and swap readings
+
+The output of `free -h` was:
+
+```text
+Mem: 6.6Gi total, 5.3Gi used, 528Mi free, 810Mi buff/cache, 1.3Gi available
+Swap: 4.0Gi total, 2.2Gi used, 1.8Gi free
+```
+
+The active swap configuration was:
+
+```text
+NAME      TYPE SIZE USED PRIO
+/swap.img file 4G 2.2G -1
+```
+
+This confirms that the system was under memory pressure: most physical RAM was in use and approximately 2.2 GiB of the 4 GiB swap file was occupied. Swap use alone does not prove that the system was actively thrashing; some pages may have been moved to swap earlier and remained there.
+
+### Processes using memory
+
+The process list, sorted by memory use, showed that Firefox accounted for a substantial share of the listed process memory. Several Firefox processes were individually using hundreds of megabytes of resident memory. The largest observed processes were approximately:
+
+| Process | Approximate resident memory |
+|---|---:|
+| Firefox content process | 758 MB |
+| Firefox process | 578 MB |
+| Other Firefox processes | 510 MB, 506 MB, 358 MB, 347 MB, 306 MB and smaller |
+| GNOME Shell | 169 MB |
+
+Firefox uses multiple processes for tabs, site isolation and browser functions. These figures are separate processes and should not be interpreted as separate browser windows. The process listing establishes that Firefox was a major memory user at the time of the check, but it does not identify which individual tab, website or extension was responsible.
+
+The user had previously stopped using Chromium to reduce browser memory consumption. The present readings show that Firefox alone can still account for substantial memory use when many tabs or demanding web applications are open. A long ChatGPT conversation may also add to browser page memory, particularly when it contains many messages and embedded elements; this was discussed as a possible contributor, not measured independently.
+
+### Swap activity and system load
+
+The output of `vmstat 1 5` showed:
+
+```text
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r b swpd free buff cache si so bi bo in cs us sy id wa st gu
+ 1 0 2353484 1042072 8448 552824 321 401 1300 768 2998 18 10 5 85 0 0 0
+ 0 0 2353484 1041280 8448 552760 0 0 104 0 4022 6368 2 2 97 0 0 0
+ 0 0 2353484 1040344 8448 552760 0 0 0 0 7463 7401 2 2 97 0 0 0
+ 0 0 2353480 1039744 8448 553152 4 0 4 392 4082 6502 1 2 97 0 0 0
+ 2 0 2353480 1038880 8448 553152 0 0 0 0 3918 6316 1 2 97 0 0 0
+```
+
+The first sample showed some swap-in and swap-out activity. The following samples showed little or no swap activity. CPU idle time was approximately 85-97%, with no blocked processes and no sustained I/O wait in these samples.
+
+**Interpretation:** At the time of this short sample, the laptop had memory pressure, but the output did not show sustained heavy swapping or a CPU bottleneck. These readings are a snapshot and may differ when the workload changes.
+
+### Firefox cookies, cache, extensions and long ChatGPT threads
+
+The possible effect of browser cleanup was discussed:
+
+- Deleting cookies is not expected to make a meaningful difference to ongoing RAM use; it can sign the user out of websites.
+- Clearing the browser cache is mainly a storage/cache operation and is unlikely to provide a lasting reduction in RAM use.
+- Removing or disabling extensions that are not needed may reduce their background memory use.
+- Restarting Firefox can release memory retained during a long browsing session.
+- Many open tabs and memory-intensive web applications are plausible contributors to the observed Firefox memory footprint.
+- A very long ChatGPT conversation may require additional memory for the browser to render and manage the page. Its individual contribution was not measured.
+
+No extensions were removed, no cookies or cache were cleared, and no controlled browser comparison was performed as part of this investigation. Therefore, none of these actions has been established as a fix.
+
+### Practical assessment and proposed response
+
+The immediate issue is limited physical RAM during heavy multitasking, rather than insufficient SSD storage. The laptop had approximately 290 GB of SSD space free, as recorded in the earlier entry; that free space does not increase available RAM.
+
+The following options were discussed:
+
+1. Consider increasing the swap file from 4 GiB to 8 GiB. This may give Ubuntu more room during memory pressure, but it does not add physical RAM and cannot provide the performance of additional RAM. No swap change was made during this investigation.
+2. Review and disable or remove Firefox extensions that are no longer needed. No extension changes were made.
+3. Investigate whether the laptop's exact hardware configuration supports a physical RAM upgrade to 16 GB before purchasing memory. Compatibility and upgradeability have not yet been verified.
+4. Keep the present kernel, BIOS and firmware configuration unchanged while monitoring the improvement following the technician's 29 November physical inspection.
+
+### Status on 1 December
+
+| Area | Observation | Status |
+|---|---|---|
+| Physical RAM | 6.6 GiB usable; 5.3 GiB used in the recorded snapshot | Memory pressure observed |
+| Swap | 4 GiB configured; 2.2 GiB used | Occupied; sustained thrashing not demonstrated |
+| Firefox | Multiple processes using hundreds of MB each | Major observed memory user |
+| GNOME Shell | Approximately 169 MB resident memory | Recorded |
+| CPU | 85-97% idle in the sampled output | No CPU bottleneck indicated |
+| I/O wait | 0% in the sampled output | No sustained I/O wait indicated |
+| SSD storage | Approximately 290 GB free, from the earlier check | Not a storage-capacity problem |
+| Swap increase | 8 GiB discussed | Not performed |
+| Physical RAM upgrade | 16 GB discussed | Compatibility not yet verified |
+| Browser cleanup | Extensions and long sessions discussed | No changes made |
+
+**Conclusion:** The 1 December readings support memory pressure during multitasking, with Firefox accounting for a substantial portion of the observed process memory. They do not establish that Firefox caused the earlier system freezes or unexpected restarts, particularly given the improvement reported after the technician's physical inspection on 29 November. No additional terminal diagnostics or system configuration changes were considered necessary at the end of this session.
+
