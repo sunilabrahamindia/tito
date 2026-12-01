@@ -447,3 +447,39 @@ The exact product number remains `50M62PA#ACJ` (HP 15s-eq2143AU; DMI family HP L
 
 The successful firmware metadata refresh, dbx update and package update are maintenance results, not evidence that the original fault has been fixed. Continue with post-upgrade stability observation and the previously listed hardware investigations, especially the known loose NVMe connection, filesystem history, RAM, CMOS/RTC battery and power behaviour.
 
+
+
+## 29 November 2026 - Technician inspection and reported improvement
+
+The laptop was taken to a technician on 29 November 2026 for a physical inspection.
+
+### Work reported by the technician
+
+- The technician checked the internal connections.
+- The motherboard was cleaned.
+- The RAM was cleaned.
+- The hard disk/SSD connection was checked. The user understands that the connection may now have been fixed, but the exact reseating or repair procedure was not confirmed.
+- The technician advised that more thorough servicing is required.
+
+The laptop contains a Samsung 512 GB NVMe SSD (model `MZVL4512HBLU-00BH1`). The technician's reference to the hard disk connection is recorded here as the storage connection; the precise work performed should be confirmed if possible.
+
+### User's observation after the visit
+
+The user reported that unexpected restarts have become much less frequent since the technician's inspection. This is an encouraging improvement following physical work on the laptop.
+
+The improvement is consistent with the possibility that an internal connection or contamination/cleanliness issue contributed to the instability. However, it does not prove which specific intervention helped, nor does it establish that the underlying problem is fully resolved.
+
+At the time of this entry, it had not yet been confirmed whether complete system freezes had stopped, whether boot-drive detection errors had returned, or whether the recommended thorough servicing had been completed.
+
+### Current status and follow-up
+
+- Unexpected restarts: noticeably fewer, according to the user.
+- NVMe/SSD connection: checked by the technician; possibly corrected, but exact repair details are unconfirmed.
+- Motherboard and RAM: cleaned.
+- Further servicing: technician recommended more thorough servicing; pending.
+- Root cause: not conclusively established.
+- Long-term stability: still requires observation.
+
+Continue using the laptop normally and record any recurrence of a freeze, unexpected restart, boot-drive detection error or CMOS warning. Avoid making unnecessary kernel, BIOS or firmware changes while assessing the effect of the physical inspection. The previous BIOS, SSD, filesystem, RAM and power/CMOS findings remain part of the diagnostic history.
+
+**Assessment:** The reduction in restarts after the technician's physical inspection is a meaningful positive development. It increases the importance of the hardware/connection line of investigation, particularly the NVMe/SSD connection previously identified as loose. It is not yet evidence that all symptoms have been fixed.
