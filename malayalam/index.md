@@ -43,5 +43,9 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 |---:|---|---|---|---|
 | 1 | ഒന്ന് | onnu | ওন্নু | One — এক |
 | 2 | രണ്ട് | randu | রণ্টু | Two — দুই |
+| 3 | മൂന്ന് | moonnu | মূন্নু | Three — তিন |
+| 4 | നാല് | naal | নাল্ | Four — চার |
+| 5 | അഞ്ച് | anchu | আন্‌চু | Five — পাঁচ |
+| 6 | ആറ് | aaru | আরু | Six — ছয় |
 
 More words and short everyday sentences will be added lesson by lesson.
