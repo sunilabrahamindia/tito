@@ -42,5 +42,6 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 | No. | Malayalam | Phonetic (English) | Phonetic (Bangla) | Meaning |
 |---:|---|---|---|---|
 | 1 | ഒന്ന് | onnu | ওন্নু | One — এক |
+| 2 | രണ്ട് | randu | রণ্টু | Two — দুই |
 
 More words and short everyday sentences will be added lesson by lesson.
