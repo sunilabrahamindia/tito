@@ -12,7 +12,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 | 2 | എന്റെ | ente | এণ্টে | /eɳʈe/ | My — আমার |
 | 3 | എന്നെ | enne | এন্নে | /en̪ːe/ | Me — আমাকে |
 | 4 | നീ | nee | নী (দীর্ঘ ঈ) | /niː/ | You — তুমি |
-| 5 | നിങ്ങൾ | ningal | নিঙাল (শেষের ল মূর্ধন্যভাবে) | /niŋːaɭ/ | You — আপনি (সম্মানসূচক) |
+| 5 | നിങ്ങൾ | ningal | নিঙ্গল | /niŋːaɭ/ | You — আপনি (সম্মানসূচক) |
 | 6 | അതെ | athe | অতে | /ɐt̪e/ | Yes — হ্যাঁ |
 | 7 | ഇല്ല | illa | ইল্ল | /il̪ːɐ/ | No — না |
 
@@ -21,7 +21,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 - The Bangla column gives a Bengali-script reading aid, not a claim that every Malayalam sound has an exact Bengali equivalent.
 - In **ഞാൻ**, the first sound /ɲ/ is a palatal nasal. It is not the Bengali জ্ঞ sound.
 - In **എന്റെ**, the /ɳʈ/ sequence is retroflex: pronounce the ন্‌ট sound with the tongue tip curled slightly backwards. The Bengali spelling এণ্টে is a guide to that sound.
-- In **നിങ്ങൾ**, the Bengali reading aid is written entirely in Bengali script. Its final ল is only an approximation of Malayalam **ള** /ɭ/: pronounce it with the tongue tip curled backwards. The Malayalam sound is not the same as ordinary Bengali ল.
+- In **നിങ്ങൾ**, the Bengali reading aid **নিঙ্গল** approximates the Malayalam pronunciation. The final Malayalam **ള** /ɭ/ is a retroflex lateral, made with the tongue tip curled backwards; Bengali ল is not an exact match.
 - In **അതെ**, the ത is dental: touch the tongue to the upper teeth, rather than curling it backwards.
 - In **ഇല്ല**, the ല്ല is a doubled consonant. Hold the "l" sound slightly longer.
 - In IPA, /ː/ marks a long sound; /ɐ/ represents a short central vowel.
