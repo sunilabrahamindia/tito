@@ -49,4 +49,11 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 | 5 | അഞ്ച് | anchu | আন্‌চু | Five — পাঁচ |
 | 6 | ആറ് | aaru | আরু | Six — ছয় |
 
+## Everyday expressions
+
+| Malayalam | Phonetic (English) | Meaning (বাংলা) |
+|---|---|---|
+| വാ | vaa | এশো (অনানুষ্ঠানিক) |
+| വരൂ | varoo | আসুন (সম্মানসূচক) |
+
 More words and short everyday sentences will be added lesson by lesson.
