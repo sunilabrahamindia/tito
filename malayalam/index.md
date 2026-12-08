@@ -12,7 +12,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 | 2 | എന്റെ | ente | এণ্টে | /eɳʈe/ | My — আমার |
 | 3 | എന്നെ | enne | এন্নে | /en̪ːe/ | Me — আমাকে |
 | 4 | നീ | nee | নী (দীর্ঘ ঈ) | /niː/ | You — তুমি |
-| 5 | നിങ്ങൾ | ningal | নিং-আল (শেষের ল মূর্ধন্য) | /niŋːaɭ/ | You — আপনি (সম্মানসূচক) |
+| 5 | നിങ്ങൾ | ningal | নিঙ্গള | /niŋːaɭ/ | You — আপনি (সম্মানসূচক) |
 | 6 | അതെ | athe | অতে | /ɐt̪e/ | Yes — হ্যাঁ |
 | 7 | ഇല്ല | illa | ইল্ল | /il̪ːɐ/ | No — না |
 
@@ -21,7 +21,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 - The Bangla column gives a reading aid. Where Bengali has no matching sound, the limitation is explained instead of inventing a misleading spelling.
 - In **ഞാൻ**, the first sound /ɲ/ is a palatal nasal. It is not the Bengali জ্ঞ sound.
 - In **എന്റെ**, the /ɳʈ/ sequence is retroflex: pronounce the ন্‌ট sound with the tongue tip curled slightly backwards. The Bengali spelling এণ্টে is a guide to that sound.
-- In **നിങ്ങൾ**, the /ŋː/ is a held velar nasal, as in the end of the Bengali word "বাংলা" before the গ sound, but without adding a separate গ. The final /ɭ/ is a retroflex lateral: curl the tongue tip backwards. Do not pronounce it as an ordinary Bengali ল. The Bengali cue "নিং-আল" is only a guide to the sequence; the final consonant needs this tongue position.
+- In **നിങ്ങൾ**, the final character **ള** is the Malayalam retroflex lateral letter, retained in the Bengali reading aid because Bengali has no exact equivalent. The /ŋː/ is a held velar nasal; the final /ɭ/ is pronounced with the tongue tip curled backwards, not like an ordinary Bengali ল.
 - In **അതെ**, the ത is dental: touch the tongue to the upper teeth, rather than curling it backwards.
 - In **ഇല്ല**, the ല്ല is a doubled consonant. Hold the "l" sound slightly longer.
 - In IPA, /ː/ marks a long sound; /ɐ/ represents a short central vowel.
