@@ -8,19 +8,19 @@ The first five words introduce the forms for "I", "my", "me" and the two common 
 
 | No. | Malayalam | Phonetic (English) | Phonetic (Bangla) | IPA | Meaning |
 |---:|---|---|---|---|---|
-| 1 | ഞാൻ | njaan | বাংলায় হুবহু সমতুল্য নেই; প্রথম ধ্বনি /ɲ/ | /ɲaːn/ | I — আমি |
-| 2 | എന്റെ | ente | এণ্টে (আনুমানিক) | /eɳʈe/ | My — আমার |
+| 1 | ഞാൻ | njaan | বাংলায় এই ধ্বনির হুবহু সমতুল্য নেই | /ɲaːn/ | I — আমি |
+| 2 | എന്റെ | ente | এণ্টে | /eɳʈe/ | My — আমার |
 | 3 | എന്നെ | enne | এন্নে | /en̪ːe/ | Me — আমাকে |
 | 4 | നീ | nee | নী (দীর্ঘ ঈ) | /niː/ | You — তুমি |
-| 5 | നിങ്ങൾ | ningal | নিঙ্গল্ (শেষের ḷ ধ্বনি সাধারণ বাংলা ল নয়) | /niŋːaɭ/ | You — আপনি (সম্মানসূচক) |
+| 5 | നിങ്ങൾ | ningal | নিঙ্গൾ | /niŋːaɭ/ | You — আপনি (সম্মানসূচক) |
 
-### Notes on pronunciation
+### Pronunciation notes
 
-- The Bangla column gives an approximation, not a substitute for hearing Malayalam.
-- In **ഞാൻ**, the first sound /ɲ/ is a palatal nasal. It is not the Bengali জ্ঞ sound, so no misleading Bengali spelling is supplied.
-- In **എന്റെ**, /ɳ/ and /ʈ/ are retroflex sounds: the tongue curls back towards the roof of the mouth.
-- In **നിങ്ങൾ**, the final /ɭ/ is a retroflex lateral, not the ordinary Bengali ল.
-- A macron in a pronunciation guide (for example, /iː/) marks a long vowel.
+- The Bangla column gives a reading aid. Where Bengali has no matching sound, the limitation is explained instead of inventing a misleading spelling.
+- In **ഞാൻ**, the first sound /ɲ/ is a palatal nasal. It is not the Bengali জ্ঞ sound.
+- In **എന്റെ**, the /ɳʈ/ sequence is retroflex: pronounce the ন্‌ট sound with the tongue tip curled slightly backwards. The Bengali spelling এণ্টে is a guide to that sound.
+- In **നിങ്ങൾ**, the final /ɭ/ is a retroflex lateral. It is made with the tongue tip curled backwards, unlike the usual Bengali ল.
+- In IPA, /ː/ marks a long sound.
 
 ### A quick distinction
 
