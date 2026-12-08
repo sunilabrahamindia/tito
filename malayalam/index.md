@@ -43,7 +43,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 | No. | Malayalam | Phonetic (English) | Phonetic (Bangla) | Meaning |
 |---:|---|---|---|---|
 | 1 | ഒന്ന് | onnu | ওন্নু | One — এক |
-| 2 | രണ്ട് | raṇṭŭ (often written randu) | রণ্টু | Two — দুই |
+| 2 | രണ്ട് | randu | রণ্টু | Two — দুই |
 | 3 | മൂന്ന് | moonnu | মূন্নু | Three — তিন |
 | 4 | നാല് | naal | নাল্ | Four — চার |
 | 5 | അഞ്ച് | anchu | আন্‌চু | Five — পাঁচ |
@@ -51,9 +51,9 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 
 ## Everyday expressions
 
-| Malayalam | Phonetic (English) | Meaning (বাংলা) |
-|---|---|---|
-| വാ | vaa | এশো (অনানুষ্ঠানিক) |
-| വരൂ | varoo | আসুন (সম্মানসূচক) |
+| Malayalam | Phonetic (English) | Phonetic (Bangla, approximate) | English | বাংলা |
+|---|---|---|---|---|
+| വാ | vaa | ভা | Come (informal) | এসো |
+| വരൂ | varoo | ভরূ | Come (polite/respectful) | আসুন |
 
 More words and short everyday sentences will be added lesson by lesson.
