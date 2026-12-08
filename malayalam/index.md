@@ -24,6 +24,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 - In **നിങ്ങൾ**, the final Malayalam **ള** is a retroflex l sound. In the Bengali guide, pronounce the final ল with the tongue tip curled backwards; it is not the ordinary Bengali ল.
 - Malayalam distinguishes dental and retroflex consonants. **ത** is a dental t sound, close to Bengali ত; **ഥ** is its aspirated counterpart, close to Bengali থ. **ട** is retroflex, close to Bengali ট; **ഠ** is its aspirated counterpart, close to Bengali ঠ. The English spelling "th" here means an aspirated t, not the English sound in "think".
 - In **ഇല്ല**, the ല്ല is a doubled consonant. Hold the "l" sound slightly longer.
+- In **രണ്ട്**, the consonant cluster is retroflex. Curl the tongue tip slightly backwards for both the nasal and the following stop.
 
 ### A quick distinction
 
@@ -42,7 +43,7 @@ Words 1-5 cover basic pronouns. Words 6-7 introduce two useful responses: "yes" 
 | No. | Malayalam | Phonetic (English) | Phonetic (Bangla) | Meaning |
 |---:|---|---|---|---|
 | 1 | ഒന്ന് | onnu | ওন্নু | One — এক |
-| 2 | രണ്ട് | randu | রণ্টু | Two — দুই |
+| 2 | രണ്ട് | raṇḍŭ (often written randu) | রণ্ডু | Two — দুই |
 | 3 | മൂന്ന് | moonnu | মূন্নু | Three — তিন |
 | 4 | നാല് | naal | নাল্ | Four — চার |
 | 5 | അഞ്ച് | anchu | আন্‌চু | Five — পাঁচ |
